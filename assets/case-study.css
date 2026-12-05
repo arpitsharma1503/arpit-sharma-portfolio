@@ -580,3 +580,8 @@
   color: var(--cream);
 }
 [data-theme="light"] .wordmark { background: #1e1022; }   /* the logos shown here are drawn in white */
+
+/* Hero cover: the work shows in the first screen, between the promise line and the facts */
+.hero__cover { margin: clamp(28px, 5vh, 48px) 0 0; border: 1px solid var(--hair); overflow: hidden; }
+.hero__cover img { display: block; width: 100%; height: auto; }
+.hero__cover--phone { max-width: 440px; }   /* portrait phone shots stay sharp instead of stretching to full width */

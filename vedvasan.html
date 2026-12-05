@@ -478,9 +478,6 @@ ul, ol { padding: 0; list-style: none; }
 .vv-logos img { width: 62%; height: auto; }
 .vv-logos--wide { margin-top: 28px; } @media (min-width: 700px) { .vv-logos--wide { grid-template-columns: repeat(2, 1fr); } .vv-logos--wide div { aspect-ratio: 16 / 9; } }
 .vv-logos .l-orange { background: #FF9327; }
-.vv-hero-logo { display: grid; place-items: center; margin-top: 28px; padding: clamp(24px, 5vw, 64px) 0; }
-.vv-hero-logo img { width: clamp(200px, 28vw, 340px); height: auto; }
-[data-theme="light"] .vv-hero-logo img { filter: brightness(0); opacity: .88; }   /* the white logo, drawn in ink */
 .vv-logos .l-teal { background: #013737; } .vv-logos .l-white { background: #fff; } .vv-logos .l-black { background: #000; }
 /* ==========================================================================
    Interaction feel — after Apple's "Designing Fluid Interfaces"
@@ -552,6 +549,8 @@ a.project:active { scale: .985; transition: scale 100ms ease-out; }
     <h1 class="hero__name">Ved Vasan</h1>
     <p class="hero__tag">Blending Indian heritage with a simple, modern identity.</p>
 
+    <figure class="hero__cover"><img src="assets/images/vedvasan/cover.webp" width="1387" height="780" decoding="async" fetchpriority="high" alt="Ved Vasan brand guidelines cover: the leaf monogram in saffron above the wordmark and the line Culture. Style. Elegance, on deep green."></figure>
+
     <dl class="facts">
       <div><dt>Client</dt><dd>Ved Vasan, founded by Somya Jain</dd></div>
       <div><dt>Year</dt><dd>2024</dd></div>
@@ -559,8 +558,6 @@ a.project:active { scale: .985; transition: scale 100ms ease-out; }
       <div class="wide"><dt>Scope</dt><dd>Brand story, verbal identity, mark, logo, typography, colour, pattern, packaging and social mockups</dd></div>
     </dl>
   </header>
-
-    <div class="vv-hero-logo"><img src="assets/images/vedvasan/hero-logo-white.svg" alt="Ved Vasan logo"></div>
 
   <section class="chap chap--glance" aria-labelledby="t-glance">
     <p class="chapter reveal"><span class="chapter__n">00</span> <span class="chapter__t" id="t-glance">At a Glance</span></p>
@@ -701,7 +698,7 @@ a.project:active { scale: .985; transition: scale 100ms ease-out; }
 
 <footer class="footer" id="contact">
   <nav class="footer__links" aria-label="Contact and profiles">
-    <a href="mailto:arpitsharma1503@gmail.com"><span aria-hidden="true">📮</span> Email</a>
+    <a href="mailto:arpitsharma1503@gmail.com">Email</a>
     <a href="https://www.linkedin.com/in/arpitsharma1503/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
     <a href="https://www.instagram.com/arpit_arv_sharma/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
     <a href="assets/Arpit_Sharma_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>

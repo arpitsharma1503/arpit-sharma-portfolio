@@ -250,6 +250,8 @@ a:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
 .hero__swap.is-out { opacity: 0; transform: translateY(.3em); }
 .hero__hint { margin: 28px 0 0; font-size: .88rem; font-weight: 300; opacity: .9; }
 .hero__hint-arrow { color: var(--violet); font-weight: 600; }
+.hero__skip { display: inline-block; padding-block: 12px; margin-block: -12px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--ember); text-underline-offset: 4px; }
+.hero__skip:hover { color: var(--ember); }
 
 /* ==========================================================================
    6. The idea — static layout (default, no-JS and reduced motion)
@@ -306,7 +308,7 @@ a:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
    Every element is absolutely placed on one sticky screen; JS drives
    opacity / transform / filter from scroll progress.
    ========================================================================== */
-.motion .idea { margin-top: 0; height: 380vh; }
+.motion .idea { margin-top: 0; height: 300vh; }   /* shorter story, so the work arrives sooner */
 
 .motion .idea__stage {
   position: sticky; top: 0;
@@ -506,22 +508,40 @@ a.project:is(:hover, :focus-visible)::after { border-color: var(--hair-strong); 
 .motion .folders > .reveal:nth-child(2n) { transition-delay: .12s; }
 .motion .folders > a.project.is-in:is(:hover, :focus-visible) { transform: translateY(-6px); transition-delay: 0s; }
 
+/* a look at the work inside each folder; NDA folders get a quiet note in the same slot */
+.project__media {
+  margin-top: 14px; aspect-ratio: 16 / 10; overflow: hidden;
+  border: 1px solid var(--hair); border-radius: 8px;
+  background: rgba(var(--ink-rgb), .04);
+}
+.project__media > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+a.project:is(:hover, :focus-visible) .project__media > img { transform: scale(1.03); }
+.project__media--nda {
+  display: grid; place-items: center; padding: 18px; text-align: center;
+  border-style: dashed;
+  font-size: .9rem; font-weight: 300; line-height: 1.45; opacity: .75;
+}
+.project__media--nda span { max-width: 24ch; }
+.project--nda { cursor: default; }
+
 /* compact work folders: 2 × 2 fits one screen, 3 across on wide screens shows all six */
 .work .project { min-height: 0; }
-.work .project__body { padding-top: clamp(28px, 5vh, 56px); }
+.work .project__body { padding-top: clamp(16px, 2.4vh, 24px); }
 .work .project__title { font-size: clamp(1.6rem, 2.4vw, 2.4rem); }
 .work .project__story { font-size: clamp(.95rem, 1.1vw, 1.1rem); }
-@media (min-width: 700px) { .work .project { min-height: 28vh; } }
+@media (min-width: 700px) { .work .project { min-height: 0; } }
 @media (min-width: 1100px) { .work .work__grid { grid-template-columns: repeat(3, 1fr); } }
 /* phones: one column, so each folder stays short enough for four per screen */
 @media (max-width: 699px) {
   .work .project { --tab-h: 16px; padding: 14px 16px; }
   .work .project__body { padding-top: 10px; }
   .work .project--nda .project__body { margin-bottom: 0; }
+  .work .project__media { margin-top: 10px; aspect-ratio: 2 / 1; }
+  .work .project__media--nda { aspect-ratio: auto; padding: 12px; font-size: .85rem; }
   .work .project__title { font-size: 1.35rem; }
   .work .project__story { margin-top: 6px; font-size: .9rem; }
   .work .project__cta { margin-top: 8px; font-size: .85rem; }
-  .work .badge { padding: 4px 10px; font-size: .7rem; }
+  .work .badge { padding: 4px 10px; font-size: .75rem; }
   .work .badge::before { width: 10px; height: 10px; }
 }
 
@@ -558,19 +578,19 @@ a.itch:is(:hover, :focus-visible) .itch__media > img { transform: scale(1.03); }
 /* compact: four across on wide screens, short text, small chips */
 @media (min-width: 1100px) { .itch__grid { grid-template-columns: repeat(4, 1fr); } }
 .itch__bar { padding: 8px 12px; }
-.itch__bar small { font-size: .7rem; }
+.itch__bar small { font-size: .75rem; }
 .itch__media { aspect-ratio: 16 / 10; }
 .itch__body { padding: 16px 18px 18px; }
-.itch__kind { margin-bottom: 6px; font-size: .72rem; }
+.itch__kind { margin-bottom: 6px; font-size: .75rem; }
 .itch__title { font-size: clamp(1.15rem, 1.4vw, 1.35rem); }
 .itch__text { margin-top: 8px; font-size: .9rem; line-height: 1.5;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .itch__chips { gap: 6px; margin-top: 12px; }
-.itch__chips li { padding: 3px 9px; font-size: .7rem; }
+.itch__chips li { padding: 3px 9px; font-size: .75rem; }
 .itch__cta { padding-top: 12px; font-size: .85rem; }
 .itch__app { gap: 14px; padding: 14px; }
 .itch__app img { width: 48px; height: 48px; }
-.itch__lines { font-size: .68rem; line-height: 1.75; }
+.itch__lines { font-size: .75rem; line-height: 1.7; }
 @media (min-width: 1100px) { .itch__app img { display: none; } }   /* narrow tile: room for the lines */
 /* phones: one swipeable row instead of four stacked cards */
 @media (max-width: 699px) {
@@ -595,7 +615,7 @@ a.itch:is(:hover, :focus-visible) .itch__media > img { transform: scale(1.03); }
 /* toolbar: category tabs on the left, download-all on the right */
 .kit__bar { display: flex; align-items: center; gap: 12px 20px; }
 .kit__bar .kit__tabs { flex: 1; min-width: 0; margin: 0; }
-.kit__bar .kit__all { flex: none; padding: 9px 16px; font-size: .85rem; }
+.kit__bar .kit__all { flex: none; min-height: 44px; padding: 9px 16px; font-size: .85rem; }
 @media (max-width: 699px) { .kit__bar { flex-direction: column; align-items: stretch; } .kit__bar .kit__all { align-self: flex-start; } }
 .kit > .skill__how { margin-top: 18px; padding-top: 0; border-top: 0; }
 /* light mode: cards sit on the cream page as clean white surfaces, not a grey mix */
@@ -609,8 +629,8 @@ a.itch:is(:hover, :focus-visible) .itch__media > img { transform: scale(1.03); }
 /* library tabs: one category at a time */
 .kit__tabs { display: flex; gap: 6px; margin: 18px 0 0; overflow-x: auto; scrollbar-width: none; }
 .kit__tabs::-webkit-scrollbar { display: none; }
-.kit__tabs button { flex: none; appearance: none; padding: 8px 14px; border: 1px solid var(--hair); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: .85rem; cursor: pointer; transition: border-color .2s ease, background .2s ease; }
-.kit__tabs button small { margin-left: 4px; opacity: .6; font-variant-numeric: tabular-nums; }
+.kit__tabs button { flex: none; appearance: none; min-height: 44px; padding: 8px 14px; border: 1px solid var(--hair); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: .85rem; cursor: pointer; transition: border-color .2s ease, background .2s ease; }
+.kit__tabs button small { margin-left: 4px; font-size: .75rem; opacity: .6; font-variant-numeric: tabular-nums; }
 .kit__tabs button:hover { border-color: var(--hair-strong); }
 .kit__tabs button[aria-selected="true"] { background: var(--cream); border-color: var(--cream); color: var(--bg); }
 .kit__tabs button:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
@@ -627,10 +647,11 @@ a.itch:is(:hover, :focus-visible) .itch__media > img { transform: scale(1.03); }
 .kit__list li { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 18px; border: 1px solid var(--hair); border-radius: 14px; background: color-mix(in srgb, var(--bg) 94%, var(--cream)); transition: border-color .25s ease; }
 .kit__list li:hover { border-color: var(--hair-strong); }
 .kit__list li > div { display: grid; gap: 4px; min-width: 0; }
-.kit__list code { justify-self: start; color: var(--ember); font: 600 .72rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.kit__list code { justify-self: start; color: var(--ember); font: 600 .75rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
 .kit__list b { font-size: .95rem; font-weight: 700; }
 .kit__list span { font-size: .82rem; font-weight: 300; line-height: 1.45; opacity: .85; }
-.kit__dl { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border: 1px solid var(--hair-strong); border-radius: 999px; font-size: .75rem; font-weight: 600; white-space: nowrap; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.kit__dl { position: relative; flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border: 1px solid var(--hair-strong); border-radius: 999px; font-size: .75rem; font-weight: 600; white-space: nowrap; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.kit__dl::after { content: ""; position: absolute; inset: -8px -4px; }   /* 44px tap area, same look */
 .kit__dl:hover, .kit__dl:focus-visible { background: var(--ember); border-color: var(--ember); color: #fff; }
 .kit__dl span { opacity: 1 !important; font-size: inherit !important; font-weight: inherit !important; }
 @media (max-width: 699px) {   /* phones: name + download only */
@@ -646,7 +667,7 @@ a.itch:is(:hover, :focus-visible) .itch__media > img { transform: scale(1.03); }
 .skill__how[open] summary::after { content: " −"; }
 .skill__how ol { display: grid; gap: 8px; margin: 10px 0 0; padding-left: 1.2em; line-height: 1.5; }
 .skill__how a { color: var(--ember); text-decoration: underline; text-underline-offset: 3px; }
-.skill__how code { padding: 1px 5px; border-radius: 5px; background: rgba(var(--ink-rgb), .08); font-size: .8em; overflow-wrap: anywhere; }
+.skill__how code { padding: 1px 5px; border-radius: 5px; background: rgba(var(--ink-rgb), .08); font-size: .75rem; overflow-wrap: anywhere; }
 
 /* ==========================================================================
    9b. Side Quest — the arcade game (logic in assets/game.js)
@@ -673,7 +694,7 @@ html:not(.js) .arcade { display: none; }          /* nothing to play without Jav
 .arcade__bar {
   display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap;
   padding: 10px 14px; border-bottom: 1px solid var(--hair);
-  font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+  font-size: .75rem; letter-spacing: .14em; text-transform: uppercase;
 }
 .arcade__name { font-weight: 800; }
 .arcade__name::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; background: var(--ember); }
@@ -697,7 +718,8 @@ html:not(.js) .arcade { display: none; }          /* nothing to play without Jav
   .arcade__btn:hover { background: var(--ember); border-color: var(--ember); color: #fff; }
   .arcade__btn--ghost:hover { background: transparent; border-color: var(--cream); color: var(--cream); }
 }
-.arcade__btn--small { padding: 6px 10px; font-size: .68rem; font-weight: 600; }
+.arcade__btn--small { position: relative; padding: 6px 10px; font-size: .75rem; font-weight: 600; }
+.arcade__btn--small::after { content: ""; position: absolute; inset: -8px -3px; }   /* 44px tap area, same look */
 .arcade__panel button:focus-visible, .arcade__screen:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
 .arcade__panel button:disabled { opacity: .35; cursor: default; }
 
@@ -727,16 +749,16 @@ html:not(.js) .arcade { display: none; }          /* nothing to play without Jav
 .arcade__panel[data-state="over"] .arcade__card--over { display: block; }
 .arcade__card h3 { margin: 0; font-size: clamp(1.3rem, 3.4vw, 2.6rem); font-weight: 800; letter-spacing: -.01em; text-transform: uppercase; line-height: 1.05; }
 .arcade__card p { margin: 10px 0 0; font-size: clamp(.85rem, 1.3vw, 1rem); font-weight: 300; line-height: 1.5; }
-.arcade__card .arcade__fine { font-size: .72rem; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.arcade__card .arcade__fine { font-size: .75rem; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
 .arcade__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: clamp(12px, 2.4vw, 22px); }
 .arcade__stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; gap: 4px clamp(14px, 3vw, 34px); margin: clamp(10px, 2vw, 18px) 0 0; }
 .arcade__stats div { display: flex; flex-direction: column-reverse; gap: 2px; }
-.arcade__stats dt { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+.arcade__stats dt { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
 .arcade__stats dd { margin: 0; font-size: clamp(1.05rem, 2.2vw, 1.6rem); font-weight: 800; font-variant-numeric: tabular-nums; }
 .arcade__card .arcade__badge {
   display: none; margin: 0 auto 10px; padding: 4px 10px; width: fit-content;
   border: 1px solid var(--lime); color: var(--lime);
-  font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
 }
 .arcade__panel.is-record .arcade__badge { display: block; }
 .motion .arcade__panel.is-record .arcade__badge { animation: arcade-pop 1.1s ease-out 2; }
@@ -749,7 +771,7 @@ html:not(.js) .arcade { display: none; }          /* nothing to play without Jav
 /* touch controls: only where there is no keyboard to rely on */
 .arcade__touch { display: none; justify-content: flex-end; gap: 12px; padding: 12px 14px; border-top: 1px solid var(--hair); }
 .arcade__touch button { min-height: 56px; touch-action: none; -webkit-user-select: none; user-select: none; }
-.arcade__keys { margin: 0; padding: 10px 14px; border-top: 1px solid var(--hair); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+.arcade__keys { margin: 0; padding: 10px 14px; border-top: 1px solid var(--hair); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
 .arcade__keys b { font-weight: 600; opacity: 1; }
 @media (pointer: coarse) {
   .arcade__touch { display: flex; }
@@ -872,7 +894,7 @@ a:is(.project, .itch):active { scale: .985; transition: scale 100ms ease-out; }
     <p class="hero__status"><span class="hero__status-dot" aria-hidden="true"></span>Available for new work</p>
     <h1 class="hero__name" id="hero-name">Arpit Sharma</h1>
     <p class="hero__lede">Product designer who thinks…<br><span class="hero__swap" id="hero-swap" aria-live="off">design</span> should feel <span class="script">simple.</span></p>
-    <p class="hero__hint">Scroll <span class="hero__hint-arrow" aria-hidden="true">↓</span> to view a few of the projects.</p>
+    <p class="hero__hint">Scroll <span class="hero__hint-arrow" aria-hidden="true">↓</span> for the story, or <a class="hero__skip" href="#work">skip to the work</a>.</p>
   </section>
 
   <!-- 01 — The idea (scroll story) -->
@@ -918,9 +940,10 @@ a:is(.project, .itch):active { scale: .985; transition: scale 100ms ease-out; }
         <div class="project__top">
           <span class="project__index">01</span>
         </div>
+        <div class="project__media"><img src="assets/images/jogger/cover.webp" width="1800" height="1125" loading="lazy" decoding="async" style="object-position:center" alt="Jogger Sports storefront hero: an athlete climbing a rope under the line “We start small. We dream big. We rise together.”"></div>
         <div class="project__body">
           <h3 class="project__title">Jogger Sports</h3>
-          <p class="project__story">A premium activewear brand, made <span class="script">simple</span> to believe in.</p>
+          <p class="project__story">A premium activewear brand, made simple to believe in.</p>
         </div>
         <span class="project__cta">View Project</span>
       </a>
@@ -930,9 +953,10 @@ a:is(.project, .itch):active { scale: .985; transition: scale 100ms ease-out; }
           <span class="project__index">02</span>
           <span class="badge" title="Covered by a non-disclosure agreement">NDA</span>
         </div>
+        <div class="project__media project__media--nda"><span>Under NDA. Happy to walk you through it on a call.</span></div>
         <div class="project__body">
           <h3 class="project__title">Sliderequest</h3>
-          <p class="project__story">From complex presentation workflows to one <span class="script">simple</span> experience.</p>
+          <p class="project__story">From complex presentation workflows to one simple experience.</p>
         </div>
       </article>
 
@@ -941,9 +965,10 @@ a:is(.project, .itch):active { scale: .985; transition: scale 100ms ease-out; }
           <span class="project__index">03</span>
           <span class="badge" title="Covered by a non-disclosure agreement">NDA</span>
         </div>
+        <div class="project__media project__media--nda"><span>Under NDA. Happy to walk you through it on a call.</span></div>
         <div class="project__body">
           <h3 class="project__title">Supply Management System</h3>
-          <p class="project__story">From scattered workforce data to <span class="script">simple</span> planning.</p>
+          <p class="project__story">From scattered workforce data to simple planning.</p>
         </div>
       </article>
 
@@ -951,9 +976,10 @@ a:is(.project, .itch):active { scale: .985; transition: scale 100ms ease-out; }
         <div class="project__top">
           <span class="project__index">04</span>
         </div>
+        <div class="project__media"><img src="assets/images/groupbima/groupbima_discovery.webp" width="768" height="960" loading="lazy" decoding="async" style="object-position:center 35%" alt="GroupBima health insurance plans screen on a phone, listing policies with cover, premium and benefits"></div>
         <div class="project__body">
           <h3 class="project__title">GroupBima</h3>
-          <p class="project__story">From insurance overload to <span class="script">simple</span> choices.</p>
+          <p class="project__story">From insurance overload to simple choices.</p>
         </div>
         <span class="project__cta">View Project</span>
       </a>
@@ -962,9 +988,10 @@ a:is(.project, .itch):active { scale: .985; transition: scale 100ms ease-out; }
         <div class="project__top">
           <span class="project__index">05</span>
         </div>
+        <div class="project__media"><img src="assets/images/cardinal/home.webp" width="1536" height="1024" loading="lazy" decoding="async" style="object-position:center" alt="Cardinal home screen on a phone: offers for you, categories and what’s new"></div>
         <div class="project__body">
           <h3 class="project__title">Cardinal</h3>
-          <p class="project__story">From hundreds of credit cards to one <span class="script">simple</span> recommendation.</p>
+          <p class="project__story">From hundreds of credit cards to one simple recommendation.</p>
         </div>
         <span class="project__cta">View Project</span>
       </a>
@@ -973,9 +1000,10 @@ a:is(.project, .itch):active { scale: .985; transition: scale 100ms ease-out; }
         <div class="project__top">
           <span class="project__index">06</span>
         </div>
+        <div class="project__media"><img src="assets/images/vedvasan/cover.webp" width="1387" height="780" loading="lazy" decoding="async" style="object-position:center" alt="Ved Vasan brand guidelines cover: the leaf monogram in saffron on deep green"></div>
         <div class="project__body">
           <h3 class="project__title">Ved Vasan</h3>
-          <p class="project__story">Blending Indian heritage with a <span class="script">simple,</span> modern identity.</p>
+          <p class="project__story">Blending Indian heritage with a simple, modern identity.</p>
         </div>
         <span class="project__cta">View Project</span>
       </a>
@@ -1303,7 +1331,7 @@ a:is(.project, .itch):active { scale: .985; transition: scale 100ms ease-out; }
   <p class="footer__line display reveal">Let’s make<br>it <span class="script">simple.</span></p>
   <p class="footer__note reveal">I am always keen to work on challenging problems with interesting people. If you’d like to collaborate, discuss, debate or just say hi, drop me a line and let’s get things rolling.</p>
   <nav class="footer__links reveal" aria-label="Contact and profiles">
-    <a href="mailto:arpitsharma1503@gmail.com"><span aria-hidden="true">📮</span> Email</a>
+    <a href="mailto:arpitsharma1503@gmail.com">Email</a>
     <a href="https://www.linkedin.com/in/arpitsharma1503/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
     <a href="https://www.instagram.com/arpit_arv_sharma/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
     <a href="assets/Arpit_Sharma_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
@@ -1481,8 +1509,8 @@ a:is(.project, .itch):active { scale: .985; transition: scale 100ms ease-out; }
     { text: "data",         x: 91, y: 71, size: 1.1,  depth: 1.3 },
     { text: "edge cases",   x: 58, y: 84, size: 1.2,  depth: .9  },
     { text: "permissions",  x: 90, y: 12, size: .8,   depth: .6  },
-    { text: "deadlines",    x: 38, y: 92, size: .8,   depth: 1.2 },
-    { text: "legacy",       x: 7,  y: 76, size: .9,   depth: .7  },
+    { text: "deadlines",    x: 45, y: 94, size: .8,   depth: 1.2 },
+    { text: "legacy",       x: 8,  y: 93, size: .9,   depth: .7  },   /* below the "Behind every…" line, not on it */
     { text: "handoffs",     x: 73, y: 67, size: .85,  depth: 1.3 },
     { text: "states",       x: 30, y: 8,  size: .8,   depth: .6  },
     { text: "feedback",     x: 93, y: 47, size: .8,   depth: 1.0 },
@@ -1543,7 +1571,10 @@ a:is(.project, .itch):active { scale: .985; transition: scale 100ms ease-out; }
     function measure() {
       view.W = window.innerWidth;
       view.vh = window.innerHeight;
-      view.scrollable = section.offsetHeight - view.vh;
+      // the story starts while the stage is still rising into view (top at 40% of the
+      // screen), so there is no empty screen between the hero and the first line
+      view.lead = view.vh * .4;
+      view.scrollable = section.offsetHeight - view.vh + view.lead;
       view.cx = view.W * .5;
       view.cy = view.vh * .54;
       view.userY = view.vh * .2;
@@ -1574,7 +1605,7 @@ a:is(.project, .itch):active { scale: .985; transition: scale 100ms ease-out; }
     function renderWords(pA) {
       const { W, vh, cx, cy } = view;
       const amp = Math.min(W, 900) * .02;
-      const gather = ease(seg(pA, .34, .62)) * .4;   // drift toward centre
+      const gather = ease(seg(pA, .34, .62)) * .22;  // drift toward centre (gentle, so words crowd without colliding)
       const collapse = ease(seg(pA, .64, .86));      // fall into one point
       const pull = gather * (1 - collapse) + collapse;
       const fade = 1 - seg(pA, .76, .87);
@@ -1709,7 +1740,7 @@ a:is(.project, .itch):active { scale: .985; transition: scale 100ms ease-out; }
     let shown = null;                                   // progress on screen, eased toward the real scroll position
     function render() {
       ticking = false;
-      const target = clamp(-section.getBoundingClientRect().top / view.scrollable);
+      const target = clamp((view.lead - section.getBoundingClientRect().top) / view.scrollable);
       // follow the scroll smoothly; jump straight there after a long leap (e.g. a header link)
       shown = shown === null || Math.abs(target - shown) > .25 ? target : shown + (target - shown) * .2;
       if (Math.abs(target - shown) < .0005) shown = target;

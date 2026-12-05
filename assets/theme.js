@@ -6,6 +6,8 @@
    pages and visits. The stored choice is applied before first paint by the
    small inline script in each page's <head>, so there is no flash.
    The colours themselves live in each page's :root[data-theme="light"] block.
+   Below 900px it also folds the header links into a Menu button, and it sets
+   the shared selection colour and the 44px tap areas for small header and footer links.
    ========================================================================== */
 (() => {
   "use strict";
@@ -36,10 +38,39 @@
     [data-theme="light"] .theme-toggle .theme-sun{display:none}
     [data-theme="light"] .theme-toggle .theme-moon{display:inline}
     .has-theme .nav{padding-right:calc(var(--edge,20px) + 48px)}
-    @media (max-width:640px){
-      .theme-toggle{top:62px}
-      .has-theme .nav{padding-right:var(--edge,20px)}
-    }`;
+    /* a 44px tap area around the 32px circle */
+    .theme-toggle::before{content:"";position:absolute;inset:-6px}
+    /* phones: the circle stays in the header row, level with the name */
+    @media (max-width:640px){.theme-toggle{top:19px}}
+
+    /* Menu: below 900px the header has no room for every link, so they fold into one button */
+    .nav__menu{display:none}
+    @media (max-width:899px){
+      .nav__menu{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-7px 0 -7px auto;padding:0 6px;
+        border:0;background:none;color:inherit;font:inherit;font-size:.95rem;cursor:pointer}
+      .nav__menu i{position:relative;display:block;width:16px;height:1.5px;background:currentColor;transition:background .2s ease}
+      .nav__menu i::before,.nav__menu i::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:currentColor;transition:transform .25s ease}
+      .nav__menu i::before{top:-5px}.nav__menu i::after{top:5px}
+      .nav.is-open .nav__menu i{background:transparent}
+      .nav.is-open .nav__menu i::before{transform:translateY(5px) rotate(45deg)}
+      .nav.is-open .nav__menu i::after{transform:translateY(-5px) rotate(-45deg)}
+      .nav__menu:focus-visible{outline:2px solid var(--cream,#eff0dc);outline-offset:2px}
+      .has-menu .nav .nav__links{display:none}
+      .has-menu .nav.is-open .nav__links{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;
+        padding:4px var(--edge,20px) 14px;background:rgb(var(--bg-rgb,20,10,21));border-bottom:1px solid rgba(var(--ink-rgb,239,240,220),.14);font-size:1.05rem}
+      .has-menu .nav.is-open .nav__links a,.has-menu .nav.is-open .nav__links .nav__extra{display:flex!important;margin:0;padding:13px 0;
+        border-bottom:1px solid rgba(var(--ink-rgb,239,240,220),.08)}
+      .has-menu .nav.is-open .nav__links a:last-child{border-bottom:0}
+      .has-menu .nav.is-open .nav__links svg{display:block}
+    }
+
+    /* small links get a 44px tap area without changing how they look */
+    .brand,.footer__links a{position:relative}
+    .brand::after{content:"";position:absolute;inset:-7px -4px}
+    .footer__links a::after{content:"";position:absolute;inset:-8px -6px}
+
+    /* selected text in the site's own colours */
+    ::selection{background:var(--ember,#e2622e);color:#fff}`;
 
   const style = document.createElement("style");
   style.textContent = CSS;
@@ -69,4 +100,29 @@
   document.body.appendChild(button);
   root.classList.add("has-theme");
   render();
+
+  // Menu button for narrow screens: opens every header link in a panel under the bar
+  const nav = document.querySelector(".nav");
+  const links = nav && nav.querySelector(".nav__links");
+  if (links) {
+    links.id = links.id || "nav-links";
+    const menu = document.createElement("button");
+    menu.type = "button";
+    menu.className = "nav__menu";
+    menu.setAttribute("aria-controls", links.id);
+    menu.setAttribute("aria-expanded", "false");
+    menu.innerHTML = '<i aria-hidden="true"></i><span>Menu</span>';
+    const setOpen = open => {
+      nav.classList.toggle("is-open", open);
+      menu.setAttribute("aria-expanded", String(open));
+    };
+    menu.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+    links.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); menu.focus(); }
+    });
+    document.addEventListener("click", e => { if (!nav.contains(e.target)) setOpen(false); });
+    nav.insertBefore(menu, links);
+    root.classList.add("has-menu");
+  }
 })();
