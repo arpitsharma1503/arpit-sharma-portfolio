@@ -29,7 +29,7 @@
       display:grid;place-items:center;padding:0;border:1px solid rgba(var(--ink-rgb,239,240,220),.14);border-radius:50%;
       background:rgba(var(--bg-rgb,20,10,21),.55);color:var(--cream,#eff0dc);cursor:pointer;
       -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-      transition:border-color .3s ease,background .3s ease}
+      transition:border-color .15s var(--ease-out,cubic-bezier(.16,1,.3,1)),background .15s var(--ease-out,cubic-bezier(.16,1,.3,1)),scale .16s var(--ease-out,cubic-bezier(.16,1,.3,1))}
     .theme-toggle:hover{border-color:rgba(var(--ink-rgb,239,240,220),.5)}
     @media (prefers-reduced-transparency:reduce){.theme-toggle{background:rgb(var(--bg-rgb,20,10,21));-webkit-backdrop-filter:none;backdrop-filter:none}}
     .theme-toggle:focus-visible{outline:2px solid var(--cream,#eff0dc);outline-offset:3px}
@@ -48,8 +48,8 @@
     @media (max-width:899px){
       .nav__menu{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-7px 0 -7px auto;padding:0 6px;
         border:0;background:none;color:inherit;font:inherit;font-size:.95rem;cursor:pointer}
-      .nav__menu i{position:relative;display:block;width:16px;height:1.5px;background:currentColor;transition:background .2s ease}
-      .nav__menu i::before,.nav__menu i::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:currentColor;transition:transform .25s ease}
+      .nav__menu i{position:relative;display:block;width:16px;height:1.5px;background:currentColor;transition:background .15s var(--ease-out,cubic-bezier(.16,1,.3,1))}
+      .nav__menu i::before,.nav__menu i::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:currentColor;transition:transform .2s var(--ease-out,cubic-bezier(.16,1,.3,1))}
       .nav__menu i::before{top:-5px}.nav__menu i::after{top:5px}
       .nav.is-open .nav__menu i{background:transparent}
       .nav.is-open .nav__menu i::before{transform:translateY(5px) rotate(45deg)}
@@ -68,6 +68,13 @@
     .brand,.footer__links a{position:relative}
     .brand::after{content:"";position:absolute;inset:-7px -4px}
     .footer__links a::after{content:"";position:absolute;inset:-8px -6px}
+
+    /* reduced motion: hover lifts, image zooms and press shrinks stop moving; colour and fades stay */
+    @media (prefers-reduced-motion:reduce){
+      a.project,a.itch,.project__media>img,.itch__media>img,.au-zoom img{transform:none!important}
+      :is(a,button):active{scale:none!important}
+      .nav__menu i::before,.nav__menu i::after{transition:none}
+    }
 
     /* selected text in the site's own colours */
     ::selection{background:var(--ember,#e2622e);color:#fff}`;
